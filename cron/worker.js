@@ -119,6 +119,7 @@ async function tiktok(request, env) {
 
 // ---- Photo hosting for TikTok photo posts: TikTok only pulls from a URL prefix we verified, so this
 // proxies /publisher/media/<sha>/<app>/queue/... to the same file of this public repo on jsDelivr. ----
+const MEDIA_SIG = "FfUXwUpcPLwcygdD8EvBoInSRC1gJDwb";
 const MEDIA_RE = /^\/publisher\/media\/([0-9a-f]{7,40})\/([a-z0-9-]{2,20})\/queue\/(.+\.(?:jpe?g|webp))$/i;
 
 async function media(request) {
@@ -147,7 +148,11 @@ async function media(request) {
 export default {
   async fetch(request, env) {
     try {
-      if (new URL(request.url).pathname.startsWith("/publisher/media/")) return await media(request);
+      const p = new URL(request.url).pathname;
+      // TikTok URL-prefix ownership file for https://myndos.studio/publisher/media/ (Sandbox "test").
+      if (p === `/publisher/media/tiktok${MEDIA_SIG}.txt`)
+        return new Response(`tiktok-developers-site-verification=${MEDIA_SIG}`, { headers: { "content-type": "text/plain" } });
+      if (p.startsWith("/publisher/media/")) return await media(request);
       return await tiktok(request, env);
     } catch (e) {
       console.log("tiktok handler error", String(e));
