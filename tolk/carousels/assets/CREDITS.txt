@@ -1,0 +1,85 @@
+Photos from Wikimedia Commons
+
+tokyo-bluehour.jpg
+  source: https://commons.wikimedia.org/wiki/File:Buildings_with_colorful_neon_street_signs_at_blue_hour,_Shinjuku,_Tokyo.jpg
+  title: Buildings with colorful neon street signs at blue hour, Shinjuku, Tokyo.jpg
+  author: Basile Morin
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide, cropped)
+
+tokyo-kabukicho.jpg
+  source: https://commons.wikimedia.org/wiki/File:Colorful_neon_street_signs_in_Kabukich%C5%8D,_Shinjuku,_Tokyo.jpg
+  title: Colorful neon street signs in Kabukichō, Shinjuku, Tokyo.jpg
+  author: Basile Morin
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide, cropped)
+
+cay.jpg
+  source: https://commons.wikimedia.org/wiki/File:Turkish_tea_with_classical_glass.jpg
+  title: Turkish tea with classical glass.jpg
+  author: eXploration Etoile
+  license: CC0
+  (downsized to 2200px wide, cropped)
+
+tavla.jpg
+  source: https://commons.wikimedia.org/wiki/File:Greek_Coffee_next_to_a_board_of_Tavli.jpg
+  title: Greek Coffee next to a board of Tavli.jpg
+  author: Nikos Kitsakis
+  license: CC BY 4.0
+  (downsized to 2200px wide, cropped)
+
+pasta-pot.jpg
+  source: https://commons.wikimedia.org/wiki/File:Spaghetti-cooking.jpg
+  title: Spaghetti-cooking.jpg
+  author: Eloquence at English Wikipedia Later versions were uploaded by Chameleon at en.wikipedia.
+  license: Public domain
+  (downsized to 2200px wide, cropped)
+
+pasta-ruffles.jpg
+  source: https://commons.wikimedia.org/wiki/File:Pasta_fresh_made_with_Daisy_pastry_Flour.JPG
+  title: Pasta fresh made with Daisy pastry Flour.JPG
+  author: Roberta Strickler
+  license: CC BY-SA 3.0
+  (downsized to 2200px wide, cropped)
+
+pasta-spaghetti-pot.jpg
+  source: https://commons.wikimedia.org/wiki/File:Cooking_of_the_spaghetti.jpg
+  title: Cooking of the spaghetti.jpg
+  author: NiferO
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide, cropped)
+
+pasta-noodles.jpg
+  source: https://commons.wikimedia.org/wiki/File:Nonna_tagliatelle_01.jpg
+  title: Nonna tagliatelle 01.jpg
+  author: Arria Belli
+  license: CC BY-SA 3.0
+  (downsized to 2200px wide, cropped)
+
+pasta-bowl.jpg
+  source: https://commons.wikimedia.org/wiki/File:Pasta_-_IMG_7280_(31913453773).jpg
+  title: Pasta - IMG 7280 (31913453773).jpg
+  author: N i c o l a from Fiumicino (Rome), Italy
+  license: CC BY 2.0
+  (downsized to 2200px wide, cropped)
+
+kpop-arena.jpg
+  source: https://commons.wikimedia.org/wiki/File:Btsthewingstour.jpg
+  title: Btsthewingstour.jpg
+  author: Manudesu
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide, cropped)
+
+kpop-lightsticks-exo.jpg
+  source: https://commons.wikimedia.org/wiki/File:EXO_Lightstick_ocean.jpg
+  title: EXO Lightstick ocean.jpg
+  author: Foxy'Stay
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide, cropped)
+
+kpop-waiting.jpg
+  source: https://commons.wikimedia.org/wiki/File:Waiting_for_the_concert_to_start_(Unsplash).jpg
+  title: Waiting for the concert to start (Unsplash).jpg
+  author: Laura Wielo laurawielo
+  license: CC0
+  (downsized to 2200px wide, cropped)

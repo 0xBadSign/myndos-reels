@@ -1,7 +1,7 @@
 """Instagram Graph API (Instagram Login) helper. Never prints the access token.
 
   python tools/ig.py check            account name and token lifetime
-  python tools/ig.py post <app>       publish the oldest unposted reel in <app>/queue
+  python tools/ig.py post <app>       publish the oldest unposted reel (<name>.mp4) or carousel (folder <name>/ig/*.jpg + caption.txt) in <app>/queue
   python tools/ig.py post <app> --dry show what would be posted
   python tools/ig.py stats            followers and per-reel views, reach, likes, comments, shares, saves
 
@@ -72,27 +72,53 @@ def check():
 
 
 def next_reel(app):
+    """Oldest unposted queue entry: an .mp4 file or a carousel folder, sorted by name."""
     queue = ROOT / app / "queue"
     posted_file = ROOT / app / "posted.txt"
     posted = set(posted_file.read_text(encoding="utf-8").split()) if posted_file.exists() else set()
-    for video in sorted(queue.glob("*.mp4")):
-        if video.stem not in posted:
-            return video, posted_file
+    items = list(queue.glob("*.mp4")) + [d for d in queue.iterdir() if d.is_dir() and (d / "ig").is_dir()]
+    for item in sorted(items, key=lambda p: p.name):
+        if item.stem not in posted:
+            return item, posted_file
     return None, posted_file
 
 
+def wait_finished(container, what):
+    for _ in range(60):  # up to 10 minutes
+        time.sleep(10)
+        status = call("GET", container, fields="status_code,status")
+        code = status.get("status_code")
+        if code == "FINISHED":
+            return
+        if code in ("ERROR", "EXPIRED"):
+            raise SystemExit(f"{what} container {code}: {status.get('status')}")
+    raise SystemExit(f"{what} container did not finish in 10 minutes")
+
+
 def post(app, dry=False):
-    video, posted_file = next_reel(app)
-    if video is None:
+    item, posted_file = next_reel(app)
+    if item is None:
         print(f"{app}: queue is empty, nothing to post")
         return
-    caption_file = video.with_suffix(".txt")
+    carousel = item.is_dir()
+    caption_file = item / "caption.txt" if carousel else item.with_suffix(".txt")
     caption = caption_file.read_text(encoding="utf-8").strip() if caption_file.exists() else ""
     repo = os.environ.get("GITHUB_REPOSITORY", "0xBadSign/myndos-reels")
     ref = os.environ.get("GITHUB_SHA", "main")
-    rel = video.relative_to(ROOT).as_posix()
-    video_url = f"https://cdn.jsdelivr.net/gh/{repo}@{ref}/{urllib.parse.quote(rel)}"
-    print(f"{app}: posting {video.name}\n  url: {video_url}\n  caption: {caption[:80]!r}...")
+
+    def url_of(path):
+        return f"https://cdn.jsdelivr.net/gh/{repo}@{ref}/{urllib.parse.quote(path.relative_to(ROOT).as_posix())}"
+
+    if carousel:
+        image_urls = [url_of(f) for f in sorted((item / "ig").iterdir()) if f.suffix.lower() in (".jpg", ".jpeg")]
+        if not 2 <= len(image_urls) <= 10:
+            raise SystemExit(f"{item.name}: an Instagram carousel needs 2-10 images, found {len(image_urls)}")
+        print(f"{app}: posting carousel {item.name} ({len(image_urls)} images)\n  caption: {caption[:80]!r}...")
+        for u in image_urls:
+            print("  image:", u)
+    else:
+        video_url = url_of(item)
+        print(f"{app}: posting {item.name}\n  url: {video_url}\n  caption: {caption[:80]!r}...")
     if dry:
         return
     if not TOKEN or not USER_ID:
@@ -114,6 +140,23 @@ def post(app, dry=False):
             print(f"{app}: posted less than 20 hours ago, skipping this scheduled run")
             return
 
+    if carousel:
+        children = []
+        for n, u in enumerate(image_urls, 1):
+            cid = call("POST", f"{USER_ID}/media", image_url=u, is_carousel_item="true")["id"]
+            wait_finished(cid, f"image {n}")
+            children.append(cid)
+        container = call("POST", f"{USER_ID}/media", media_type="CAROUSEL", children=",".join(children), caption=caption)["id"]
+        print(f"{app}: carousel container {container}")
+        wait_finished(container, "carousel")
+        media = call("POST", f"{USER_ID}/media_publish", creation_id=container)["id"]
+        print(f"{app}: published media {media}")
+        with posted_file.open("a", encoding="utf-8") as f:
+            f.write(item.stem + "\n")
+        (ROOT / app / "last_posted_at.txt").write_text(str(int(time.time())) + "\n")
+        return
+
+    video = item
     # Trial reels go to non-followers first; Instagram shares them to followers on its own when they do well
     # (graduation_strategy SS_PERFORMANCE). IG_TRIAL=0 turns this off. If the API refuses the trial, post a normal reel.
     params = dict(media_type="REELS", video_url=video_url, caption=caption)
@@ -127,16 +170,7 @@ def post(app, dry=False):
             print(f"{app}: trial reel refused, posting a normal reel instead: {str(e)[:300]}")
     if container is None:
         container = call("POST", f"{USER_ID}/media", share_to_feed="true", **params)["id"]
-    for _ in range(60):  # up to 10 minutes
-        time.sleep(10)
-        status = call("GET", container, fields="status_code,status")
-        code = status.get("status_code")
-        if code == "FINISHED":
-            break
-        if code in ("ERROR", "EXPIRED"):
-            raise SystemExit(f"container {code}: {status.get('status')}")
-    else:
-        raise SystemExit("container did not finish in 10 minutes")
+    wait_finished(container, "reel")
     media = call("POST", f"{USER_ID}/media_publish", creation_id=container)["id"]
     print(f"{app}: published media {media}")
     with posted_file.open("a", encoding="utf-8") as f:

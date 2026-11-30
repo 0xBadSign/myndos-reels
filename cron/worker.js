@@ -117,9 +117,37 @@ async function tiktok(request, env) {
   return new Response("Not found", { status: 404 });
 }
 
+// ---- Photo hosting for TikTok photo posts: TikTok only pulls from a URL prefix we verified, so this
+// proxies /publisher/media/<sha>/<app>/queue/... to the same file of this public repo on jsDelivr. ----
+const MEDIA_RE = /^\/publisher\/media\/([0-9a-f]{7,40})\/([a-z0-9-]{2,20})\/queue\/(.+\.(?:jpe?g|webp))$/i;
+
+async function media(request) {
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+  let path;
+  try {
+    path = decodeURIComponent(new URL(request.url).pathname);
+  } catch {
+    return new Response("Not found", { status: 404 });
+  }
+  const m = MEDIA_RE.exec(path);
+  if (!m || path.split("/").some((seg) => seg === ".." || seg === ".")) return new Response("Not found", { status: 404 });
+  const rel = `${m[2]}/queue/${m[3]}`;
+  const src = `https://cdn.jsdelivr.net/gh/${REPO}@${m[1]}/${rel.split("/").map(encodeURIComponent).join("/")}`;
+  const r = await fetch(src, { headers: { "User-Agent": "myndos-reels-media" } });
+  if (!r.ok) return new Response("Not found", { status: r.status === 404 ? 404 : 502 });
+  return new Response(request.method === "HEAD" ? null : r.body, {
+    status: 200,
+    headers: {
+      "content-type": r.headers.get("content-type") || "image/jpeg",
+      "cache-control": "public, max-age=31536000, immutable",
+    },
+  });
+}
+
 export default {
   async fetch(request, env) {
     try {
+      if (new URL(request.url).pathname.startsWith("/publisher/media/")) return await media(request);
       return await tiktok(request, env);
     } catch (e) {
       console.log("tiktok handler error", String(e));

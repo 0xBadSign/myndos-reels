@@ -8,7 +8,10 @@ name = "myndos-reels-cron"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = false
-routes = [{ pattern = "myndos.studio/publisher/tiktok/*", zone_name = "myndos.studio" }]
+routes = [
+  { pattern = "myndos.studio/publisher/tiktok/*", zone_name = "myndos.studio" },
+  { pattern = "myndos.studio/publisher/media/*", zone_name = "myndos.studio" },
+]
 
 [triggers]
 # 16:11 UTC = 19:11 Istanbul: post the next reel. Every 15 minutes: auto DM.
