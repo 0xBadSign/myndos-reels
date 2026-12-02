@@ -95,6 +95,20 @@ def wait_finished(container, what):
     raise SystemExit(f"{what} container did not finish in 10 minutes")
 
 
+def warm(urls):
+    for u in urls:
+        for _ in range(6):
+            try:
+                start = time.time()
+                with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "myndos-reels"}), timeout=60) as r:
+                    r.read()
+                if time.time() - start < 3:
+                    break
+            except Exception as e:
+                print(f"  warm {u}: {e}")
+            time.sleep(5)
+
+
 def post(app, dry=False):
     item, posted_file = next_reel(app)
     if item is None:
@@ -139,6 +153,10 @@ def post(app, dry=False):
         if times and now - max(times) < timedelta(hours=20):
             print(f"{app}: posted less than 20 hours ago, skipping this scheduled run")
             return
+
+    # jsDelivr pulls a new commit's file from GitHub on the first request, and Instagram gives up on that
+    # slow first fetch ("Only photo or video can be accepted"). Request every URL until it answers fast.
+    warm(image_urls if carousel else [video_url])
 
     if carousel:
         children = []
