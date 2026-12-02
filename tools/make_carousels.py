@@ -104,10 +104,241 @@ STORIES = [
             dict(kind="final"),
         ],
     ),
+    dict(
+        slug="rus-babushka",
+        live=False,
+        viewers="",
+        caption="Babuşka ile annem aynı okuldan mezun 🧦 #tolk #rusya #anne #cereyan #altyazı #çeviri",
+        credits=[
+            ("rus-izba.jpg", "Vyacheslav Argenberg", "CC BY 4.0"),
+            ("rus-podstakannik.jpg", "Jürg Vollmer / Maiakinfo", "CC BY-SA 3.0"),
+            ("rus-samovar.jpg", "Лапоть", "CC0"),
+            ("socks-4.jpg", "Rajani Gairshail", "CC BY-SA 4.0"),
+            ("socks-2.jpg", "Rajani Gairshail", "CC BY-SA 4.0"),
+        ],
+        slides=[
+            dict(kind="cover", img="rus-izba.jpg", pos="60% 50%", zoom=1.0,
+                 text="Annem 1 saattir Rus bir babuşkayı izliyor. Tek kelime Rusça bilmiyor ama sürekli 'aynen' diyor."),
+            dict(img="rus-podstakannik.jpg", pos="50% 50%", zoom=1.0, text="Altyazıyı açtım, annem haklıymış",
+                 tr="Cereyanda oturan hasta olur. Bunu bilim kanıtladı.",
+                 orig="Кто сидит на сквозняке, тот заболеет. Это доказано наукой.", lang="ru"),
+            dict(img="rus-samovar.jpg", pos="50% 35%", zoom=1.0, text="annem bana baktı 👀",
+                 tr="Islak saçla dışarı çıkan torunum bir daha eve girmez.",
+                 orig="Внучка, которая выходит на улицу с мокрой головой, домой больше не войдёт.", lang="ru"),
+            dict(img="socks-4.jpg", pos="50% 55%", zoom=1.0, text="ayaklarım çıplaktı",
+                 tr="Terlik giymeden yere basan da.",
+                 orig="И та, что ходит по полу без тапочек, тоже.", lang="ru"),
+            dict(kind="nopip", img="socks-2.jpg", pos="50% 60%", zoom=1.0,
+                 text="Annem o akşam bana Rus usulü terlik aldı 😭"),
+            dict(kind="final"),
+        ],
+    ),
+    dict(
+        slug="yunan-teyze",
+        live=False,
+        viewers="",
+        caption="Yorumlarda barışalım mı? ☕🍯 #tolk #yunanistan #türkkahvesi #baklava #altyazı #çeviri",
+        credits=[
+            ("cezve-hands.jpg", "Eaeeae", "CC BY-SA 3.0"),
+            ("tavla.jpg", "Nikos Kitsakis", "CC BY 4.0"),
+            ("baklava-taksim.jpg", "Benreis", "CC BY-SA 4.0"),
+            ("cezve-shop.jpg", "Michael Plutchok", "CC BY-SA 3.0"),
+            ("baklava-istanbul.jpg", "Dan from Brussels", "CC BY-SA 2.0"),
+        ],
+        slides=[
+            dict(kind="cover", img="cezve-hands.jpg", pos="50% 70%", zoom=1.0,
+                 text="Babaannem Yunan bir teyzenin yemek videosunu açtı. 10 saniye sonra telefonu bıraktı."),
+            dict(img="tavla.jpg", pos="30% 40%", zoom=1.2, text="babaannem: 'neyi?'",
+                 tr="Bugün size gerçek Yunan kahvesini yapacağım.",
+                 orig="Σήμερα θα σας φτιάξω αληθινό ελληνικό καφέ.", lang="el"),
+            dict(img="baklava-taksim.jpg", pos="50% 50%", zoom=1.0, text="dur bekle",
+                 tr="Baklava da bizim. Herkes biliyor.",
+                 orig="Και ο μπακλαβάς δικός μας είναι. Όλοι το ξέρουν.", lang="el"),
+            dict(img="cezve-shop.jpg", pos="50% 40%", zoom=1.0, text="komşular = biz 💀",
+                 tr="Komşular başka bir şey söylerse inanmayın.",
+                 orig="Αν οι γείτονες πουν κάτι άλλο, μην τους πιστεύετε.", lang="el"),
+            dict(kind="nopip", img="baklava-istanbul.jpg", pos="50% 50%", zoom=1.0,
+                 text="Babaannem 2 gündür yorumlara baklava tarifi yazıyor 😭"),
+            dict(kind="final"),
+        ],
+    ),
+    dict(
+        slug="amerikali-kahvalti",
+        live=True,
+        viewers="4,1 B",
+        caption="Soğanlı mı soğansız mı, yazın 🍳 #tolk #kahvaltı #menemen #canlıyayın #altyazı #çeviri",
+        credits=[
+            ("kahvalti-spread.jpg", "Glassmug29", "CC BY-SA 4.0"),
+            ("kahvalti-plate1.jpg", "Sami Mlouhi", "CC BY-SA 4.0"),
+            ("kahvalti-plate3.jpg", "Sami Mlouhi", "CC BY-SA 4.0"),
+            ("menemen-sahan.jpg", "E4024", "CC BY-SA 4.0"),
+        ],
+        slides=[
+            dict(kind="cover", img="kahvalti-spread.jpg", pos="45% 50%", zoom=1.0,
+                 text="Amerikalı turist ilk Türk kahvaltısını canlı yayında anlattı. Chat'te 4 bin kişi vardı."),
+            dict(img="kahvalti-plate1.jpg", pos="50% 55%", zoom=1.0, text="normal",
+                 tr="Bana 'kahvaltı' dediler, masaya otuz tabak geldi.",
+                 orig="They said 'breakfast'. Thirty plates showed up."),
+            dict(img="kahvalti-plate3.jpg", pos="50% 50%", zoom=1.0, text="teyze haklı",
+                 tr="Doydum dedim, teyze 'hiçbir şey yemedin' dedi.",
+                 orig="I said I was full. The auntie said I hadn't eaten anything."),
+            dict(img="menemen-sahan.jpg", pos="45% 65%", zoom=1.3, text="menemen kendiliğinden gelir",
+                 tr="Sonra menemen geldi. Kimse sipariş etmemişti.",
+                 orig="Then menemen arrived. Nobody ordered it."),
+            dict(img="kahvalti-spread.jpg", pos="10% 60%", zoom=1.8, text="chat: 'çay da gelecek' ☕",
+                 tr="Üç saattir masadan kalkamıyorum. Yardım edin.",
+                 orig="I've been at this table for three hours. Send help."),
+            dict(kind="final"),
+        ],
+    ),
+    dict(
+        slug="alman-komsu",
+        live=False,
+        viewers="",
+        caption="Apartman toplantısında bu videoyu açmayın 🧹 #tolk #almanya #komşu #apartman #altyazı #çeviri",
+        credits=[
+            ("alman-bina.jpg", "Christian A. Schröder", "CC BY-SA 4.0"),
+            ("alman-bina2.jpg", "Calistemon", "CC BY-SA 4.0"),
+            ("alman-biogut.jpg", "Alter Fritz", "CC BY-SA 4.0"),
+            ("alman-bina3.jpg", "Berlin Brewer", "CC BY-SA 4.0"),
+            ("alman-tonnen.jpg", "Alter Fritz", "CC BY-SA 4.0"),
+        ],
+        slides=[
+            dict(kind="cover", img="alman-bina.jpg", pos="50% 40%", zoom=1.0,
+                 text="Teyzem Almanya'daki ev sahibinin kurallar videosunu izledi. Şu an bizim apartmanın yöneticisi."),
+            dict(img="alman-bina2.jpg", pos="40% 50%", zoom=1.0, text="teyzem not alıyor 📝",
+                 tr="Pazar günü matkap kullanan komşuyu polise bildirdim.",
+                 orig="Ich habe den Nachbarn angezeigt, der am Sonntag gebohrt hat.", lang="de"),
+            dict(img="alman-biogut.jpg", pos="50% 50%", zoom=1.0, text="panoyu gördüm 👀",
+                 tr="Çöpü yanlış kutuya atanın adı panoya yazılır.",
+                 orig="Wer den Müll falsch trennt, kommt mit Namen ans Schwarze Brett.", lang="de"),
+            dict(img="alman-bina3.jpg", pos="50% 50%", zoom=1.0, text="dur, bu kadarı fazla",
+                 tr="Saat 22'den sonra duş almak yasak değil. Ama ayıp.",
+                 orig="Nach 22 Uhr duschen ist nicht verboten. Aber unhöflich.", lang="de"),
+            dict(kind="nopip", img="alman-tonnen.jpg", pos="50% 50%", zoom=1.0,
+                 text="Teyzem apartmana çöp ayrıştırma çizelgesi astı 😭"),
+            dict(kind="final"),
+        ],
+    ),
+    dict(
+        slug="cinli-cay-ustasi",
+        live=True,
+        viewers="12 B",
+        caption="İnce belli kazandı 🫖 #tolk #çin #çay #türkçayı #canlıyayın #altyazı #çeviri",
+        credits=[
+            ("cin-yixing.jpg", "Markus Kniebes", "CC0"),
+            ("cin-blue.jpg", "Anonymous (Chinese artist), The Metropolitan Museum of Art", "CC0"),
+            ("cin-blue2.jpg", "Anonymous (Chinese artist), The Metropolitan Museum of Art", "CC0"),
+            ("cay.jpg", "eXploration Etoile", "CC0"),
+            ("cin-hkia.jpg", "Mx. Granger", "CC0"),
+        ],
+        slides=[
+            dict(kind="cover", img="cin-blue.jpg", pos="50% 50%", zoom=1.0,
+                 text="Çinli çay ustası canlı yayında Türk çayını denedi… chat karıştı 😭"),
+            dict(img="cin-yixing.jpg", pos="60% 50%", zoom=1.0, text="chat: 'o ben' 🙋",
+                 tr="Bir izleyici bana Türk çayı göndermiş.",
+                 orig="有位观众给我寄来了土耳其茶。", lang="zh"),
+            dict(img="cin-blue2.jpg", pos="50% 50%", zoom=1.0, text="sabahtan beri usta",
+                 tr="Neden bu kadar koyu? Kaç saattir demleniyor?",
+                 orig="为什么这么浓?泡了几个小时了?", lang="zh"),
+            dict(img="cay.jpg", pos="50% 100%", zoom=1.15, text="babam: 'beş olacaktı'",
+                 tr="Ve neden dört şeker var?",
+                 orig="还有，为什么放了四块糖?", lang="zh"),
+            dict(img="cin-hkia.jpg", pos="45% 85%", zoom=1.3, text="Türk çayı yine kazandı 🫡",
+                 tr="Tamam... tadına baktım. Bir bardak daha.",
+                 orig="好吧……我尝了一下。再来一杯。", lang="zh"),
+            dict(kind="final"),
+        ],
+    ),
+    dict(
+        slug="fransiz-firinci",
+        live=False,
+        viewers="",
+        caption="Ekmeğin ucu yolda yenir, tartışma yok 🥖 #tolk #fransa #ekmek #anne #altyazı #çeviri",
+        credits=[
+            ("baget-board.jpg", "jules / stonesoup", "CC BY 2.0"),
+            ("boulangerie-montgallet.jpg", "Fabien Chancoin", "CC BY-SA 3.0"),
+            ("baget-mie.jpg", "Popo le Chien", "CC BY-SA 4.0"),
+            ("boulangerie-caulaincourt.jpg", "Superbass", "CC BY-SA 4.0"),
+        ],
+        slides=[
+            dict(kind="cover", img="baget-board.jpg", pos="50% 50%", zoom=1.0,
+                 text="Paris'teki bir fırıncının videosunu annemle izledik. Annem fırıncıyı çok sevdi."),
+            dict(img="boulangerie-montgallet.jpg", pos="50% 50%", zoom=1.0, text="annem: 'bravo'",
+                 tr="Ekmeği poşette taşıyan müşteriye ekmek satmıyorum.",
+                 orig="Je ne vends pas de pain aux clients qui le mettent dans un sac plastique.", lang="fr"),
+            dict(img="baget-mie.jpg", pos="50% 50%", zoom=1.0, text="annem bana baktı",
+                 tr="Baget koltuk altında taşınır. Bu bir gelenek.",
+                 orig="La baguette se porte sous le bras. C'est une tradition.", lang="fr"),
+            dict(img="baget-board.jpg", pos="50% 20%", zoom=1.7, text="ben her gün yiyorum 🥖",
+                 tr="Eve varmadan ucunu yemeyen de Fransız değildir.",
+                 orig="Et celui qui n'en mange pas le bout avant d'arriver n'est pas français.", lang="fr"),
+            dict(kind="nopip", img="boulangerie-caulaincourt.jpg", pos="60% 8%", zoom=2.0,
+                 text="Annem: 'demek sen Fransızmışsın' 😭"),
+            dict(kind="final"),
+        ],
+    ),
+    dict(
+        slug="brezilya-spiker",
+        live=False,
+        viewers="",
+        caption="Düğün mü maç mı ⚽💍 #tolk #brezilya #futbol #spiker #altyazı #çeviri",
+        credits=[
+            ("br-beach.jpg", "Stigmj", "CC BY-SA 3.0"),
+            ("br-uffs.jpg", "Dalton Scavassa", "CC BY-SA 4.0"),
+            ("br-sesc.jpg", "Eduardo P", "CC BY-SA 3.0"),
+            ("br-hode.jpg", "Eduardo P", "CC BY-SA 3.0"),
+            ("br-flamengo.jpg", "Felipegutman", "CC BY-SA 3.0"),
+        ],
+        slides=[
+            dict(kind="cover", img="br-beach.jpg", pos="45% 50%", zoom=1.0,
+                 text="Babam 90 dakikadır Brezilya'da amatör lig maçı izliyor. Spikerin ne dediğini hiç bilmiyordu."),
+            dict(img="br-uffs.jpg", pos="45% 50%", zoom=1.0, text="babam: 'belli'",
+                 tr="Bu kaleci dün gece düğündeydi, eminim.",
+                 orig="Esse goleiro estava num casamento ontem à noite, tenho certeza.", lang="pt"),
+            dict(img="br-sesc.jpg", pos="50% 50%", zoom=1.0, text="dur bekle",
+                 tr="Hakem de aynı düğündeydi.",
+                 orig="E o juiz estava no mesmo casamento.", lang="pt"),
+            dict(img="br-hode.jpg", pos="30% 50%", zoom=1.0, text="babam kahkaha attı 😭",
+                 tr="Gelin de sağ bekte oynuyor.",
+                 orig="E a noiva está jogando de lateral direita.", lang="pt"),
+            dict(kind="nopip", img="br-flamengo.jpg", pos="40% 50%", zoom=1.0,
+                 text="Babam şimdi mahalle maçlarını anlatmak istiyor 🎙️"),
+            dict(kind="final"),
+        ],
+    ),
+    dict(
+        slug="ispanyol-siesta",
+        live=False,
+        viewers="",
+        caption="Babam İspanya'ya taşınmak istiyor 😴 #tolk #ispanya #siesta #baba #altyazı #çeviri",
+        credits=[
+            ("es-calle.jpg", "Vincent van Zeijst", "CC BY-SA 4.0"),
+            ("es-patio.jpg", "Kevin Borrell Serrano", "CC BY 3.0"),
+            
+            ("es-calle4.jpg", "Vincent van Zeijst", "CC BY-SA 4.0"),
+        ],
+        slides=[
+            dict(kind="cover", img="es-calle.jpg", pos="30% 50%", zoom=1.0,
+                 text="İspanyol bir teyzenin 'hayat kuralları' videosunu açtım. Babam 'bu kadın doğruyu söylüyor' dedi."),
+            dict(img="es-patio.jpg", pos="50% 50%", zoom=1.0, text="babam: 'aynen'",
+                 tr="Saat 3'te arayan herkesi engelliyorum. Siesta kutsaldır.",
+                 orig="A las tres bloqueo a todo el que me llame. La siesta es sagrada.", lang="es"),
+            dict(img="es-calle.jpg", pos="100% 50%", zoom=1.0, text="annem: 'hayır'",
+                 tr="Akşam yemeği 10'dan önce yenmez.",
+                 orig="No se cena antes de las diez.", lang="es"),
+            dict(img="es-calle4.jpg", pos="50% 50%", zoom=1.0, text="dedem saat 9'da yatıyor 👀",
+                 tr="Erken yatan komşu şüphelidir.",
+                 orig="El vecino que se acuesta temprano es sospechoso.", lang="es"),
+            dict(kind="nopip", img="es-calle.jpg", pos="75% 40%", zoom=1.4,
+                 text="Babam yarından itibaren öğlen telefonu kapatıyor 😴"),
+            dict(kind="final"),
+        ],
+    ),
 ]
 
 CSS = r"""
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Bebas+Neue&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Bebas+Neue&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--gold:#E8C25E;--ink:#0d0c0b}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
@@ -198,14 +429,19 @@ def badge(story):
 
 
 def lang_font(lang):
-    return {"it": "'Inter','Segoe UI',sans-serif"}.get(lang, "")
+    return {"it": "'Inter','Segoe UI',sans-serif",
+            "ru": "'Inter','Noto Sans','Segoe UI',sans-serif",
+            "el": "'Inter','Noto Sans','Segoe UI',sans-serif",
+            "zh": "'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif"}.get(lang, "")
 
 
 def pip(lines):
     out = ['<div class="pip"><div class="logo">TOLK<b></b></div>']
     for i, (tr, orig, old, lang) in enumerate(lines):
         cls = "ln old" if old else "ln"
-        out.append(f'<div class="{cls}"><div class="t">{esc(tr)}</div><div class="o">{esc(orig)}</div></div>')
+        ff = lang_font(lang)
+        oa = (f' lang="{lang}"' if lang else "") + (f' style="font-family:{ff}"' if ff else "")
+        out.append(f'<div class="{cls}"><div class="t">{esc(tr)}</div><div class="o"{oa}>{esc(orig)}</div></div>')
     out.append("</div>")
     return "".join(out)
 

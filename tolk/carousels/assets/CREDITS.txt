@@ -83,3 +83,241 @@ kpop-waiting.jpg
   author: Laura Wielo laurawielo
   license: CC0
   (downsized to 2200px wide, cropped)
+
+rus-izba.jpg
+  source: https://commons.wikimedia.org/wiki/File:Mezmay,_Rural_house,_Izba,_Kuren,_Russia.jpg
+  title: Mezmay, Rural house, Izba, Kuren, Russia.jpg
+  author: Vyacheslav Argenberg
+  license: CC BY 4.0
+  (downsized to 2200px wide)
+
+rus-podstakannik.jpg
+  source: https://commons.wikimedia.org/wiki/File:Podstakannik_mit_Gold.JPG
+  title: Podstakannik mit Gold.JPG
+  author: Jürg Vollmer / Maiakinfo
+  license: CC BY-SA 3.0
+  (downsized to 2200px wide)
+
+rus-samovar.jpg
+  source: https://commons.wikimedia.org/wiki/File:Samovars_1_-_Samovar_museum,_Kasimov.jpg
+  title: Samovars 1 - Samovar museum, Kasimov.jpg
+  author: Лапоть
+  license: CC0
+  (downsized to 2200px wide)
+
+socks-2.jpg
+  source: https://commons.wikimedia.org/wiki/File:Hand-knitted_Himachali_socks,2.jpg
+  title: Hand-knitted Himachali socks,2.jpg
+  author: Rajani Gairshail
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+socks-4.jpg
+  source: https://commons.wikimedia.org/wiki/File:Hand-knitted_Himachali_socks,4.jpg
+  title: Hand-knitted Himachali socks,4.jpg
+  author: Rajani Gairshail
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+cezve-hands.jpg
+  source: https://commons.wikimedia.org/wiki/File:T%C3%BCrk_Kahvesi_-_Bakir_Cezve.jpg
+  title: Türk Kahvesi - Bakir Cezve.jpg
+  author: Eaeeae
+  license: CC BY-SA 3.0
+  (downsized to 2200px wide)
+
+cezve-shop.jpg
+  source: https://commons.wikimedia.org/wiki/File:Cezve_coffee_pot_in_a_small_coffee_shop_on_the_side_of_the_road..jpg
+  title: Cezve coffee pot in a small coffee shop on the side of the road..jpg
+  author: Michael Plutchok
+  license: CC BY-SA 3.0
+  (downsized to 2200px wide)
+
+baklava-taksim.jpg
+  source: https://commons.wikimedia.org/wiki/File:Turkish_baklava_in_a_bakery_in_Taksim,_Istanbul.jpg
+  title: Turkish baklava in a bakery in Taksim, Istanbul.jpg
+  author: Benreis
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+baklava-istanbul.jpg
+  source: https://commons.wikimedia.org/wiki/File:Baklava,_Istanbul_(2251578144).jpg
+  title: Baklava, Istanbul (2251578144).jpg
+  author: Dan from Brussels, Europe
+  license: CC BY-SA 2.0
+  (downsized to 2200px wide)
+
+kahvalti-spread.jpg
+  source: https://commons.wikimedia.org/wiki/File:Turkish_Breakfast_Spread.jpg
+  title: Turkish Breakfast Spread.jpg
+  author: Glassmug29
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+kahvalti-plate1.jpg
+  source: https://commons.wikimedia.org/wiki/File:Turkish_breakfast_photo1.jpg
+  title: Turkish breakfast photo1.jpg
+  author: Sami Mlouhi
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+kahvalti-plate3.jpg
+  source: https://commons.wikimedia.org/wiki/File:Turkish_breakfast_photo3.jpg
+  title: Turkish breakfast photo3.jpg
+  author: Sami Mlouhi
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+menemen-sahan.jpg
+  source: https://commons.wikimedia.org/wiki/File:Menemen_in_a_sahan.jpg
+  title: Menemen in a sahan.jpg
+  author: E4024
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+alman-bina.jpg
+  source: https://commons.wikimedia.org/wiki/File:Apartment_building_Eleonorenstrasse_Linden_Hanover_Germany.jpg
+  title: Apartment building Eleonorenstrasse Linden Hanover Germany.jpg
+  author: Christian A. Schröder ( ChristianSchd )
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+alman-bina2.jpg
+  source: https://commons.wikimedia.org/wiki/File:Apartment_building_at_Jurastra%C3%9Fe_2,_Monheim,_Schwaben,_April_2024_02.jpg
+  title: Apartment building at Jurastraße 2, Monheim, Schwaben, April 2024 02.jpg
+  author: Calistemon
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+alman-biogut.jpg
+  source: https://commons.wikimedia.org/wiki/File:M%C3%BClltonnen_Berlin-Pankow_2013_(Alter_Fritz)_09.JPG
+  title: Mülltonnen Berlin-Pankow 2013 (Alter Fritz) 09.JPG
+  author: Alter Fritz
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+alman-bina3.jpg
+  source: https://commons.wikimedia.org/wiki/File:Hanseatenweg_6.jpg
+  title: Hanseatenweg 6.jpg
+  author: Berlin Brewer
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+alman-tonnen.jpg
+  source: https://commons.wikimedia.org/wiki/File:M%C3%BClltonnen_Berlin-Pankow_2013_(Alter_Fritz)_13.JPG
+  title: Mülltonnen Berlin-Pankow 2013 (Alter Fritz) 13.JPG
+  author: Alter Fritz
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+cin-yixing.jpg
+  source: https://commons.wikimedia.org/wiki/File:Yixing_ware_teapot_and_Lapsang_tea.jpg
+  title: Yixing ware teapot and Lapsang tea.jpg
+  author: Markus Kniebes
+  license: CC0
+  (downsized to 2200px wide)
+
+cin-blue.jpg
+  source: https://commons.wikimedia.org/wiki/File:Covered_teapot_or_wine_pot_(pair_with_1975.1.1705)_MET_SLP1705_1704-1.jpg
+  title: Covered teapot or wine pot (pair with 1975.1.1705) MET SLP1705 1704-1.jpg
+  author: Anonymous (Chinese artist) Unknown author
+  license: CC0
+  (downsized to 2200px wide)
+
+cin-blue2.jpg
+  source: https://commons.wikimedia.org/wiki/File:Covered_teapot_or_wine_pot_(pair_with_1975.1.1704)_MET_SLP1705-2.jpg
+  title: Covered teapot or wine pot (pair with 1975.1.1704) MET SLP1705-2.jpg
+  author: Anonymous (Chinese artist) Unknown author
+  license: CC0
+  (downsized to 2200px wide)
+
+cin-hkia.jpg
+  source: https://commons.wikimedia.org/wiki/File:Teapot_at_Yung_Kee,_HKIA.jpg
+  title: Teapot at Yung Kee, HKIA.jpg
+  author: Mx. Granger
+  license: CC0
+  (downsized to 2200px wide)
+
+baget-board.jpg
+  source: https://commons.wikimedia.org/wiki/File:Baguettes_-_stonesoup.jpg
+  title: Baguettes - stonesoup.jpg
+  author: jules / stonesoup
+  license: CC BY 2.0
+  (downsized to 2200px wide)
+
+baget-mie.jpg
+  source: https://commons.wikimedia.org/wiki/File:Baguette_mie.jpg
+  title: Baguette mie.jpg
+  author: Popo le Chien
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+boulangerie-montgallet.jpg
+  source: https://commons.wikimedia.org/wiki/File:Boulangerie_de_la_rue_Montgallet_%C3%A0_Paris.jpg
+  title: Boulangerie de la rue Montgallet à Paris.jpg
+  author: Fabien Chancoin
+  license: CC BY-SA 3.0
+  (downsized to 2200px wide)
+
+boulangerie-caulaincourt.jpg
+  source: https://commons.wikimedia.org/wiki/File:Boulangerie,_48_rue_Caulaincourt,_2022-04-13.jpg
+  title: Boulangerie, 48 rue Caulaincourt, 2022-04-13.jpg
+  author: Superbass
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+br-beach.jpg
+  source: https://commons.wikimedia.org/wiki/File:Brasil-campo-de-futebol-areia-viz-praia.jpg
+  title: Brasil-campo-de-futebol-areia-viz-praia.jpg
+  author: User:Stigmj ( no:Bruker:Stigmj )
+  license: CC BY-SA 3.0
+  (downsized to 2200px wide)
+
+br-uffs.jpg
+  source: https://commons.wikimedia.org/wiki/File:Campo_de_futebol_-_UFFS_-_Campus_Chapec%C3%B3.jpg
+  title: Campo de futebol - UFFS - Campus Chapecó.jpg
+  author: Dalton Scavassa
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+br-sesc.jpg
+  source: https://commons.wikimedia.org/wiki/File:Campo_de_futebol_do_SESC_Nogueira.jpg
+  title: Campo de futebol do SESC Nogueira.jpg
+  author: Eduardo P
+  license: CC BY-SA 3.0
+  (downsized to 2200px wide)
+
+br-hode.jpg
+  source: https://commons.wikimedia.org/wiki/File:Campo_de_futebol_do_Hode_Lu%C3%A3.jpg
+  title: Campo de futebol do Hode Luã.jpg
+  author: Eduardo P
+  license: CC BY-SA 3.0
+  (downsized to 2200px wide)
+
+br-flamengo.jpg
+  source: https://commons.wikimedia.org/wiki/File:Campo_de_Futebol_na_Praia_do_Flamengo.jpg
+  title: Campo de Futebol na Praia do Flamengo.jpg
+  author: Felipegutman
+  license: CC BY-SA 3.0
+  (downsized to 2200px wide)
+
+es-calle.jpg
+  source: https://commons.wikimedia.org/wiki/File:.Spain,_Andalusia,_Benamahoma_(01),_Calle_Real.jpg
+  title: .Spain, Andalusia, Benamahoma (01), Calle Real.jpg
+  author: Vincent van Zeijst
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+es-calle4.jpg
+  source: https://commons.wikimedia.org/wiki/File:.Spain,_Andalusia,_Benamahoma_(04),_Calle_la_Venta.jpg
+  title: .Spain, Andalusia, Benamahoma (04), Calle la Venta.jpg
+  author: Vincent van Zeijst
+  license: CC BY-SA 4.0
+  (downsized to 2200px wide)
+
+es-patio.jpg
+  source: https://commons.wikimedia.org/wiki/File:Andalusian_Patios_(118966089).jpeg
+  title: Andalusian Patios (118966089).jpeg
+  author: Kevin Borrell Serrano
+  license: CC BY 3.0
+  (downsized to 2200px wide)
