@@ -121,7 +121,17 @@ def post(app, dry=False):
     ref = os.environ.get("GITHUB_SHA", "main")
 
     def url_of(path):
-        return f"https://cdn.jsdelivr.net/gh/{repo}@{ref}/{urllib.parse.quote(path.relative_to(ROOT).as_posix())}"
+        # jsDelivr refuses new files once the repo is over its 50 MB package limit (403), so check it and fall
+        # back to raw.githubusercontent (serves .jpg as image/jpeg; .mp4 as octet-stream, hence jsDelivr first).
+        rel = urllib.parse.quote(path.relative_to(ROOT).as_posix())
+        jsd = f"https://cdn.jsdelivr.net/gh/{repo}@{ref}/{rel}"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(jsd, method="HEAD"), timeout=30) as r:
+                if r.status == 200:
+                    return jsd
+        except Exception:
+            pass
+        return f"https://raw.githubusercontent.com/{repo}/{ref}/{rel}"
 
     if carousel:
         image_urls = [url_of(f) for f in sorted((item / "ig").iterdir()) if f.suffix.lower() in (".jpg", ".jpeg")]

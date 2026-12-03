@@ -118,7 +118,7 @@ async function tiktok(request, env) {
 }
 
 // ---- Photo hosting for TikTok photo posts: TikTok only pulls from a URL prefix we verified, so this
-// proxies /publisher/media/<sha>/<app>/queue/... to the same file of this public repo on jsDelivr. ----
+// proxies /publisher/media/<sha>/<app>/queue/... to the same file of this public repo (raw.githubusercontent, jsDelivr as fallback). ----
 const MEDIA_SIG = "FfUXwUpcPLwcygdD8EvBoInSRC1gJDwb";
 const MEDIA_RE = /^\/publisher\/media\/([0-9a-f]{7,40})\/([a-z0-9-]{2,20})\/queue\/(.+\.(?:jpe?g|webp))$/i;
 
@@ -133,13 +133,20 @@ async function media(request) {
   const m = MEDIA_RE.exec(path);
   if (!m || path.split("/").some((seg) => seg === ".." || seg === ".")) return new Response("Not found", { status: 404 });
   const rel = `${m[2]}/queue/${m[3]}`;
-  const src = `https://cdn.jsdelivr.net/gh/${REPO}@${m[1]}/${rel.split("/").map(encodeURIComponent).join("/")}`;
-  const r = await fetch(src, { headers: { "User-Agent": "myndos-reels-media" } });
+  const enc = rel.split("/").map(encodeURIComponent).join("/");
+  // raw.githubusercontent first: jsDelivr refuses files of this repo since it grew past its 50 MB package limit
+  // (403 "Package size exceeded"), which made TikTok fail with photo_pull_failed. jsDelivr stays as a fallback.
+  const sources = [`https://raw.githubusercontent.com/${REPO}/${m[1]}/${enc}`, `https://cdn.jsdelivr.net/gh/${REPO}@${m[1]}/${enc}`];
+  let r = null;
+  for (const src of sources) {
+    r = await fetch(src, { headers: { "User-Agent": "myndos-reels-media" } });
+    if (r.ok) break;
+  }
   if (!r.ok) return new Response("Not found", { status: r.status === 404 ? 404 : 502 });
   return new Response(request.method === "HEAD" ? null : r.body, {
     status: 200,
     headers: {
-      "content-type": r.headers.get("content-type") || "image/jpeg",
+      "content-type": /\.webp$/i.test(rel) ? "image/webp" : "image/jpeg",
       "cache-control": "public, max-age=31536000, immutable",
     },
   });
