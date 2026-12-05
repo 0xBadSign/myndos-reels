@@ -16,3 +16,4 @@
 020-carousel-rus-babushka
 021-carousel-yunan-teyze
 022-carousel-amerikali-kahvalti
+023-carousel-alman-komsu
