@@ -1,6 +1,6 @@
 const REPO = "0xBadSign/myndos-reels";
 
-async function dispatch(env, workflow, command) {
+async function dispatch(env, workflow, command, extra = {}) {
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`, {
     method: "POST",
     headers: {
@@ -8,9 +8,21 @@ async function dispatch(env, workflow, command) {
       Accept: "application/vnd.github+json",
       "User-Agent": "myndos-reels-cron",
     },
-    body: JSON.stringify({ ref: "main", inputs: { command } }),
+    body: JSON.stringify({ ref: "main", inputs: { command, ...extra } }),
   });
-  console.log(workflow, command, r.status, r.status === 204 ? "" : await r.text());
+  console.log(workflow, command, extra.account || "", r.status, r.status === 204 ? "" : await r.text());
+}
+
+// Persona TikTok schedule in UTC (Istanbul is UTC+3). Matched on the 15-minute slot of the scheduled time.
+// Napi: Mon-Fri 20:30 TSI, Sat 17:00 TSI, Sun 10:00 TSI. Penpathy: every day 22:00 TSI.
+function personasDue(t) {
+  const day = t.getUTCDay(); // 0 = Sunday
+  const hhmm = t.getUTCHours() * 60 + Math.floor(t.getUTCMinutes() / 15) * 15;
+  const napiAt = day === 0 ? 7 * 60 : day === 6 ? 14 * 60 : 17 * 60 + 30;
+  const due = [];
+  if (hhmm === napiAt) due.push("napi-ece", "napi-elif");
+  if (hhmm === 19 * 60) due.push("pp-defne", "pp-melis");
+  return due;
 }
 
 // ---- TikTok OAuth for "Myndos Publisher": one developer app, one connected account per product ----
@@ -171,7 +183,10 @@ export default {
     if (event.cron === "11 16 * * *") {
       await dispatch(env, "post.yml", "daily");
       await dispatch(env, "tiktok.yml", "daily");
+    } else {
+      await dispatch(env, "autodm.yml", "run");
+      // Persona TikTok accounts ride on the 15-minute cron (free plan has no spare triggers).
+      for (const account of personasDue(new Date(event.scheduledTime))) await dispatch(env, "tiktok.yml", "daily", { account });
     }
-    else await dispatch(env, "autodm.yml", "run");
   },
 };

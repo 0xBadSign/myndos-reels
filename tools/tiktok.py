@@ -83,13 +83,14 @@ def next_item(app):
     return None, posted_file
 
 
-def tiktok_caption(item):
+def tiktok_caption(item, app="tolk"):
     f = item / "caption.txt" if item.is_dir() else item.with_suffix(".txt")
     text = f.read_text(encoding="utf-8").strip() if f.exists() else ""
     # Instagram-only calls to action make no sense here.
     lines = [l for l in text.splitlines()
              if not any(k in l for k in ("DM", "Yoruma TOLK yaz", "link in bio", "profilde"))]
-    suffix = "\n\n\U0001F4F2 App Store'da \"Tolk\" diye arat."
+    # Only the Tolk account gets the App Store hint; persona accounts use their caption as written.
+    suffix = "\n\n\U0001F4F2 App Store'da \"Tolk\" diye arat." if app == "tolk" else ""
     body = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
     return body[:2200 - len(suffix)].rstrip() + suffix
 
@@ -191,10 +192,10 @@ def post(app, dry=False):
         print(f"{app}: queue is empty, nothing to post")
         return
     if video.is_dir():
-        return post_photos(app, video, posted_file, tiktok_caption(video), dry)
+        return post_photos(app, video, posted_file, tiktok_caption(video, app), dry)
     size = video.stat().st_size
     chunk_size, count = chunk_plan(size)
-    caption = tiktok_caption(video)
+    caption = tiktok_caption(video, app)
     print(f"{app}: {video.name}, {size} bytes, mode {MODE}\n  chunks: {count} x {chunk_size} bytes\n  caption ({len(caption)} chars):\n{caption}")
     if dry:
         return

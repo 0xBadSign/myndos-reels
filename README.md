@@ -25,3 +25,16 @@ Processed clips move to `tolk/raw/done/`. Needs ffmpeg/ffprobe on PATH and the W
 5. Run the TikTok workflow with `check`, then `dry`.
 
 Modes (`TIKTOK_MODE`): `inbox` (default) uploads a draft to the creator's TikTok inbox and you finish it in the app. `direct` posts by itself with `TIKTOK_PRIVACY` (default `SELF_ONLY`); it needs TikTok's app audit, and until then every direct post is private.
+
+### Persona accounts
+
+Besides `tolk`, four persona accounts post carousels (`<key>/queue/NNN-slug/tiktok/*.jpg` + `caption.txt`, used as written, no suffix). The `*/15` cron of the Worker starts `tiktok.yml` (`command=daily`, `account=<key>`) in the matching 15-minute slot:
+
+| Account key | TikTok | App | Time (Istanbul) |
+| --- | --- | --- | --- |
+| `napi-ece` | @aydin_ece | Napi | Mon-Fri 20:30, Sat 17:00, Sun 10:00 |
+| `napi-elif` | @elif.ceylan9 | Napi | Mon-Fri 20:30, Sat 17:00, Sun 10:00 |
+| `pp-defne` | @arslan.defne | Penpathy | daily 22:00 |
+| `pp-melis` | @yildiz.melis | Penpathy | daily 22:00 |
+
+Connect an account while signed in to that TikTok account: `https://myndos.studio/publisher/tiktok/login?account=<key>`. Run by hand with `gh workflow run tiktok.yml -f command=check -f account=<key>`. Posting stays in `inbox` mode (draft in the TikTok app).
