@@ -18,3 +18,4 @@
 022-carousel-amerikali-kahvalti
 023-carousel-alman-komsu
 024-carousel-kpop-idol
+025-carousel-cinli-cay-ustasi
