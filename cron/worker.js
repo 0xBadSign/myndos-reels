@@ -122,7 +122,9 @@ async function tiktok(request, env) {
       const fresh = await tokenRequest(env, { grant_type: "refresh_token", refresh_token: rec.refresh_token });
       if (!fresh) return Response.json({ error: "refresh failed, reconnect the account" }, { status: 502 });
       Object.assign(rec, fresh, { open_id: fresh.open_id || rec.open_id, scope: fresh.scope || rec.scope });
-      await env.TOKENS.put(key, JSON.stringify(rec)); // the refresh token may rotate
+      // The refresh token may rotate. The free plan's 1000 KV writes/day are shared by the whole account, so a
+      // failed write must not block today's post; the next call refreshes again.
+      try { await env.TOKENS.put(key, JSON.stringify(rec)); } catch (e) { console.log("token cache write failed", e.message); }
     }
     return Response.json({ access_token: rec.access_token });
   }
