@@ -20,7 +20,8 @@ function personasDue(t) {
   const hhmm = t.getUTCHours() * 60 + Math.floor(t.getUTCMinutes() / 15) * 15;
   const napiAt = day === 0 ? 7 * 60 : day === 6 ? 14 * 60 : 17 * 60 + 30;
   const due = [];
-  if (hhmm === napiAt) due.push("napi-ece", "napi-elif");
+  // Napi personas cancelled 2026-12-16; Ece and Elif move to Tolk, Kariyo and Stimma once their new queues exist.
+  void napiAt;
   if (hhmm === 19 * 60) due.push("pp-defne", "pp-melis");
   return due;
 }
