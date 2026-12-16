@@ -3,3 +3,4 @@
 004-firinci-amca-notu
 005-kirpi-devri
 006-fikir-hirsizi
+007-pazar-aksami
