@@ -1,6 +1,6 @@
 # Reliable clock for the GitHub workflows: GitHub drops most scheduled runs on this repo,
 # so this Worker starts them through the workflow_dispatch API instead.
-# Secret: GH_TOKEN, a fine-grained GitHub token for 0xBadSign/myndos-reels with Actions: Read and write.
+# Secret: GH_TOKEN, a fine-grained GitHub token for 0xBadSign/myndos-reels with Actions: Read and write and Contents: Read-only (the repo is private since 2026-12-18; the Worker reads queue media with it).
 # TikTok publisher (route below) secrets: TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, PUBLISHER_KEY
 # (PUBLISHER_KEY is shared with GitHub Actions as the repo secret of the same name). Set each with:
 #   wrangler secret put <NAME>
