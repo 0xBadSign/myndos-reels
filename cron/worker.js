@@ -192,7 +192,6 @@ export default {
       await dispatch(env, "post.yml", "daily");
       await dispatch(env, "tiktok.yml", "daily");
     } else {
-      await dispatch(env, "autodm.yml", "run");
       // Persona TikTok accounts ride on the 15-minute cron (free plan has no spare triggers).
       for (const account of personasDue(new Date(event.scheduledTime))) await dispatch(env, "tiktok.yml", "daily", { account });
     }
