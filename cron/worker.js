@@ -133,11 +133,11 @@ async function tiktok(request, env) {
 }
 
 // ---- Photo hosting for TikTok photo posts: TikTok only pulls from a URL prefix we verified, so this
-// proxies /publisher/media/<sha>/<app>/queue/... to the same file of this public repo (raw.githubusercontent, jsDelivr as fallback). ----
+// proxies /publisher/media/<sha>/<app>/queue/... to the same file of this (private) repo, read with GH_TOKEN. ----
 const MEDIA_SIG = "FfUXwUpcPLwcygdD8EvBoInSRC1gJDwb";
-const MEDIA_RE = /^\/publisher\/media\/([0-9a-f]{7,40})\/([a-z0-9-]{2,20})\/queue\/(.+\.(?:jpe?g|webp))$/i;
+const MEDIA_RE = /^\/publisher\/media\/([0-9a-f]{7,40})\/([a-z0-9-]{2,20})\/queue\/(.+\.(?:jpe?g|webp|mp4))$/i;
 
-async function media(request) {
+async function media(request, env) {
   if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
   let path;
   try {
@@ -151,17 +151,22 @@ async function media(request) {
   const enc = rel.split("/").map(encodeURIComponent).join("/");
   // raw.githubusercontent first: jsDelivr refuses files of this repo since it grew past its 50 MB package limit
   // (403 "Package size exceeded"), which made TikTok fail with photo_pull_failed. jsDelivr stays as a fallback.
-  const sources = [`https://raw.githubusercontent.com/${REPO}/${m[1]}/${enc}`, `https://cdn.jsdelivr.net/gh/${REPO}@${m[1]}/${enc}`];
+  // The repo is private, so raw.githubusercontent needs the token; the contents API is the fallback.
+  const auth = env.GH_TOKEN ? { Authorization: `Bearer ${env.GH_TOKEN}` } : {};
+  const sources = [
+    [`https://raw.githubusercontent.com/${REPO}/${m[1]}/${enc}`, auth],
+    [`https://api.github.com/repos/${REPO}/contents/${enc}?ref=${m[1]}`, { ...auth, Accept: "application/vnd.github.raw" }],
+  ];
   let r = null;
-  for (const src of sources) {
-    r = await fetch(src, { headers: { "User-Agent": "myndos-reels-media" } });
+  for (const [src, headers] of sources) {
+    r = await fetch(src, { headers: { "User-Agent": "myndos-reels-media", ...headers } });
     if (r.ok) break;
   }
   if (!r.ok) return new Response("Not found", { status: r.status === 404 ? 404 : 502 });
   return new Response(request.method === "HEAD" ? null : r.body, {
     status: 200,
     headers: {
-      "content-type": /\.webp$/i.test(rel) ? "image/webp" : "image/jpeg",
+      "content-type": /\.webp$/i.test(rel) ? "image/webp" : /\.mp4$/i.test(rel) ? "video/mp4" : "image/jpeg",
       "cache-control": "public, max-age=31536000, immutable",
     },
   });
@@ -174,7 +179,7 @@ export default {
       // TikTok URL-prefix ownership file for https://myndos.studio/publisher/media/ (Sandbox "test").
       if (p === `/publisher/media/tiktok${MEDIA_SIG}.txt`)
         return new Response(`tiktok-developers-site-verification=${MEDIA_SIG}`, { headers: { "content-type": "text/plain" } });
-      if (p.startsWith("/publisher/media/")) return await media(request);
+      if (p.startsWith("/publisher/media/")) return await media(request, env);
       return await tiktok(request, env);
     } catch (e) {
       console.log("tiktok handler error", String(e));
