@@ -6,3 +6,4 @@
 007-dedenin-baglamasi
 008-staj-mulakati-elendim
 009-c-blok-ilk-konser
+010-ders-almadan-gitar
