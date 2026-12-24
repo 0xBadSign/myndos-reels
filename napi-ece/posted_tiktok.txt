@@ -8,3 +8,4 @@
 009-altyazi-beklemedim
 010-kore-dizisi-20-kelime
 011-ispanyolca-laf-sokma
+012-animede-15-kelime
