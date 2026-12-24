@@ -8,3 +8,4 @@
 009-c-blok-ilk-konser
 010-ders-almadan-gitar
 011-baglama-hatalari
+012-gitarda-ilk-ay-hatalari
