@@ -9,3 +9,4 @@
 010-ders-almadan-gitar
 011-baglama-hatalari
 012-gitarda-ilk-ay-hatalari
+013-9-calgi-akort-listesi
