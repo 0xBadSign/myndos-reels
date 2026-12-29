@@ -10,3 +10,4 @@
 011-baglama-hatalari
 012-gitarda-ilk-ay-hatalari
 013-9-calgi-akort-listesi
+014-staj-mulakati-bunu-deme
