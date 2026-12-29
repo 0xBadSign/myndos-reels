@@ -10,3 +10,4 @@
 011-ispanyolca-laf-sokma
 012-animede-15-kelime
 013-ingilizce-mulakat-12-soru
+014-kdrama-kavga-12-cumle
